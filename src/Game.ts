@@ -1,0 +1,70 @@
+import { Application, Assets } from 'pixi.js';
+import { LoadingView } from './view/LoadingView';
+import { ASSET_MANIFEST } from './assets/assetManifest';
+
+const BACKGROUND_COLOR = 0xff0000;
+const MIN_LOADING_DURATION = 0.5;
+
+export class Game {
+  private readonly app = new Application();
+  private loadingView?: LoadingView;
+
+  private readonly resizeLoadingView = (): void => {
+    this.loadingView?.resize(this.app.renderer.width, this.app.renderer.height);
+  };
+
+  private async loadAssets(): Promise<void> {
+    await Assets.load(ASSET_MANIFEST);
+    await this.loadingView?.animateLoadingProgress(1, MIN_LOADING_DURATION);
+  }
+
+  private showLoadingView(): void {
+    this.loadingView = new LoadingView();
+    this.app.stage.addChild(this.loadingView);
+
+    this.resizeLoadingView();
+    window.addEventListener('resize', this.resizeLoadingView);
+  }
+
+  private hideLoadingView(): void {
+    if (!this.loadingView) {
+      return;
+    }
+
+    window.removeEventListener('resize', this.resizeLoadingView);
+
+    this.app.stage.removeChild(this.loadingView);
+    this.loadingView.destroy();
+    this.loadingView = undefined;
+  }
+
+  private waitForUsersClick(): void {
+    this.app.stage.eventMode = 'static';
+    this.app.stage.cursor = 'pointer';
+
+    this.app.stage.once('pointertap', () => {
+      this.app.stage.cursor = 'default';
+      this.hideLoadingView();
+    });
+  }
+
+  async start(): Promise<void> {
+    await this.app.init({
+      backgroundColor: BACKGROUND_COLOR,
+      resolution: Math.max(window.devicePixelRatio, 1),
+      autoDensity: true,
+      resizeTo: window,
+    });
+
+    this.app.canvas.id = 'game-canvas';
+    document.body.appendChild(this.app.canvas);
+    Object.assign(globalThis, { __PIXI_APP__: this.app });
+
+    this.showLoadingView();
+
+    await this.loadAssets();
+
+    this.loadingView?.displayReadyToStart();
+    this.waitForUsersClick();
+  }
+}
