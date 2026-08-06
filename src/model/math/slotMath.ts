@@ -1,5 +1,5 @@
-import { REEL_BANDS, SCREEN_ROWS_COUNT } from '../config/slotConfig';
-import type { SlotScreen, SlotSymbol } from '../types/slotTypes';
+import { PAYLINES, PAYTABLE, REEL_BANDS, SCREEN_ROWS_COUNT } from '../config/slotConfig';
+import type { SlotScreen, SlotSymbol, WinDetails, WinResult } from '../types/slotTypes';
 
 // export function generateStartPosition() {}
 
@@ -31,4 +31,45 @@ export function generateScreen(startPositions: number[]): SlotScreen {
   return slotScreen;
 }
 
-// export function calculateWins() {}
+export function calculateWins(screen: SlotScreen): WinResult {
+  const winDetails: WinDetails[] = [];
+  let totalWin = 0;
+
+  for (const payline of PAYLINES) {
+    const firstRowIndex = payline.line[0];
+    const firstSymbol = screen[0][firstRowIndex];
+    let oak = 1;
+
+    for (let reelIndex = 1; reelIndex < screen.length; reelIndex++) {
+      const rowIndex = payline.line[reelIndex];
+      const symbol = screen[reelIndex][rowIndex];
+
+      if (symbol !== firstSymbol) {
+        break;
+      }
+
+      oak++;
+    }
+
+    // These numbers are payline win counts
+    if (oak !== 3 && oak !== 4 && oak !== 5) {
+      continue;
+    }
+
+    const payout = PAYTABLE[firstSymbol][oak];
+
+    winDetails.push({
+      paylineId: payline.id,
+      symbol: firstSymbol,
+      oak,
+      payout,
+    });
+
+    totalWin += payout;
+  }
+
+  return {
+    totalWin,
+    winDetails,
+  };
+}
