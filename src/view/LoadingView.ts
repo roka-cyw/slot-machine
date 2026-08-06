@@ -1,6 +1,14 @@
 import { gsap } from 'gsap';
 import { Container, Graphics, Text } from 'pixi.js';
-import { BACKGROUND_COLOR, LOADING_FONT_SIZE, LOADING_TEXT_COLLOR, LOADING_TEXT_FONT, LOADING_TEXT_WEIGHT, MAX_TEXT_WIDTH_RATIO, TEXT_BOTTOM_OFFSET } from './config/loadingScreenConfig';
+import {
+  BACKGROUND_COLOR,
+  LOADING_FONT_SIZE,
+  LOADING_TEXT_COLLOR,
+  LOADING_TEXT_FONT,
+  LOADING_TEXT_WEIGHT,
+  MAX_TEXT_WIDTH_RATIO,
+  TEXT_BOTTOM_OFFSET,
+} from './config/loadingScreenConfig';
 
 export class LoadingView extends Container {
   private readonly background = new Graphics();
@@ -35,14 +43,14 @@ export class LoadingView extends Container {
     this.background.rect(0, 0, width, height);
     this.background.fill({ color: BACKGROUND_COLOR });
   }
-  
-  private resizeLoadingText(width: number, height: number): void {
-    this.loadingText.scale.set(1)
 
-    const maxtextWidth = width * MAX_TEXT_WIDTH_RATIO
+  private resizeLoadingText(width: number, height: number): void {
+    this.loadingText.scale.set(1);
+
+    const maxtextWidth = width * MAX_TEXT_WIDTH_RATIO;
 
     if (this.loadingText.width > maxtextWidth) {
-      this.loadingText.scale.set(maxtextWidth / this.loadingText.width)
+      this.loadingText.scale.set(maxtextWidth / this.loadingText.width);
     }
 
     this.loadingText.position.set(width / 2, height - TEXT_BOTTOM_OFFSET);
@@ -65,7 +73,7 @@ export class LoadingView extends Container {
   }
 
   resize(width: number, height: number): void {
-    this.resizeScene(width, height)
-    this.resizeLoadingText(width, height)
+    this.resizeScene(width, height);
+    this.resizeLoadingText(width, height);
   }
 }

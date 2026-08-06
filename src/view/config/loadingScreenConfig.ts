@@ -4,5 +4,5 @@ export const LOADING_TEXT_FONT = 'Arial';
 export const LOADING_TEXT_WEIGHT = '700';
 export const BACKGROUND_COLOR = 0x000000;
 
-export const MAX_TEXT_WIDTH_RATIO = 0.9
-export const TEXT_BOTTOM_OFFSET = 64
+export const MAX_TEXT_WIDTH_RATIO = 0.9;
+export const TEXT_BOTTOM_OFFSET = 64;

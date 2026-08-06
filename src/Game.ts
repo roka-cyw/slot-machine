@@ -1,22 +1,26 @@
 import { Application, Assets } from 'pixi.js';
 import { LoadingView } from './view/LoadingView';
 import { ASSET_MANIFEST } from './assets/assetManifest';
+import { SlotModel } from './model/SlotModel';
+import { GameView } from './view/GameView';
 
 const BACKGROUND_COLOR = 0xff0000;
 const MIN_LOADING_DURATION = 0.5;
 
 export class Game {
   private readonly app = new Application();
+  private readonly model = new SlotModel();
   private loadingView?: LoadingView;
+  private gameView?: GameView;
 
   private readonly resizeLoadingView = (): void => {
     this.loadingView?.resize(this.app.renderer.width, this.app.renderer.height);
   };
 
-  private async loadAssets(): Promise<void> {
-    await Assets.load(ASSET_MANIFEST);
-    await this.loadingView?.animateLoadingProgress(1, MIN_LOADING_DURATION);
-  }
+  private readonly resizeGameView = (): void => {
+    this.gameView?.resize(this.app.renderer.width, this.app.renderer.height);
+  };
+
 
   private showLoadingView(): void {
     this.loadingView = new LoadingView();
@@ -36,6 +40,8 @@ export class Game {
     this.app.stage.removeChild(this.loadingView);
     this.loadingView.destroy();
     this.loadingView = undefined;
+
+    this.showGameView();
   }
 
   private waitForUsersClick(): void {
@@ -46,6 +52,11 @@ export class Game {
       this.app.stage.cursor = 'default';
       this.hideLoadingView();
     });
+  }
+
+  private async loadAssets(): Promise<void> {
+    await Assets.load(ASSET_MANIFEST);
+    await this.loadingView?.animateLoadingProgress(1, MIN_LOADING_DURATION);
   }
 
   async start(): Promise<void> {
@@ -61,10 +72,19 @@ export class Game {
     Object.assign(globalThis, { __PIXI_APP__: this.app });
 
     this.showLoadingView();
-
     await this.loadAssets();
 
     this.loadingView?.displayReadyToStart();
     this.waitForUsersClick();
+  }
+
+  private showGameView(): void {
+    this.gameView = new GameView();
+
+    this.app.stage.addChild(this.gameView);
+    this.gameView.showInitialState(this.model.getScreen(), this.model.getWinResult());
+
+    this.resizeGameView();
+    window.addEventListener('resize', this.resizeGameView);
   }
 }

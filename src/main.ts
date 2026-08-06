@@ -1,5 +1,5 @@
 import { Game } from './Game';
-import '../styles.css'
+import '../styles.css';
 
 const game = new Game();
 
