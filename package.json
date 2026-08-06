@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "format:all": "npm run format && npm run format:check && npm run lint",
+    "test": "jest"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
