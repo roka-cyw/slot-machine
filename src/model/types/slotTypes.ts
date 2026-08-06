@@ -3,6 +3,7 @@ export type ReelBand = SlotSymbol[];
 export type PaylineWinsCount = 3 | 4 | 5;
 export type Paytable = Record<SlotSymbol, Record<PaylineWinsCount, number>>;
 export type SlotScreen = SlotSymbol[][];
+export type SlotModelState = 'idle' | 'spin' | 'win';
 
 export interface Payline {
   id: number;
@@ -19,4 +20,10 @@ export interface WinDetails {
 export interface WinResult {
   totalWin: number;
   winDetails: WinDetails[];
+}
+
+export interface SpinResult {
+  positions: number[];
+  screen: SlotScreen;
+  winResult: WinResult;
 }

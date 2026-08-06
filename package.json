@@ -11,7 +11,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "format:all": "npm run format && npm run format:check && npm run lint",
-    "test": "jest"
+    "test:all": "jest",
+    "test:slot-math": "npm run test:all -- src/model/math/slotMath.test.ts",
+    "test:slot-model": "npm run test:all -- src/model/SlotModel.test.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

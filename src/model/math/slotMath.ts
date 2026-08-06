@@ -1,8 +1,6 @@
 import { PAYLINES, PAYTABLE, REEL_BANDS, SCREEN_ROWS_COUNT } from '../config/slotConfig';
 import type { SlotScreen, SlotSymbol, WinDetails, WinResult } from '../types/slotTypes';
 
-// export function generateStartPosition() {}
-
 export function generateScreen(startPositions: number[]): SlotScreen {
   if (startPositions.length !== REEL_BANDS.length) {
     throw Error(`Expect ${REEL_BANDS.length} start positions instead of ${startPositions.length}`);
