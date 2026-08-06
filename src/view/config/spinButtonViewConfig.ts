@@ -1,1 +1,1 @@
-export const SPIN_BUTTON_SIZE = 96;
+export const SPIN_BUTTON_SIZE = 120;

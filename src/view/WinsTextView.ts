@@ -26,7 +26,12 @@ export class WinsTextView extends Container {
   }
 
   showWinResult(winResult: WinResult): void {
-    const lines = [`total win: ${winResult.totalWin}`];
+    if (winResult.totalWin === 0) {
+      this.text.text = '';
+      return;
+    }
+
+    const lines = [`Total wins: ${winResult.totalWin}`];
 
     for (const palineWin of winResult.winDetails) {
       lines.push(`payline ${palineWin.paylineId}, ${palineWin.symbol} x${palineWin.oak}, ${palineWin.payout}`);

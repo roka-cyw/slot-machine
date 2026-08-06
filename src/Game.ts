@@ -3,6 +3,7 @@ import { LoadingView } from './view/LoadingView';
 import { ASSET_MANIFEST } from './assets/assetManifest';
 import { SlotModel } from './model/SlotModel';
 import { GameView } from './view/GameView';
+import { SlotController } from './controller/SlotController';
 
 const BACKGROUND_COLOR = 0xff0000;
 const MIN_LOADING_DURATION = 0.5;
@@ -10,6 +11,7 @@ const MIN_LOADING_DURATION = 0.5;
 export class Game {
   private readonly app = new Application();
   private readonly model = new SlotModel();
+  private slotController?: SlotController;
   private loadingView?: LoadingView;
   private gameView?: GameView;
 
@@ -20,7 +22,6 @@ export class Game {
   private readonly resizeGameView = (): void => {
     this.gameView?.resize(this.app.renderer.width, this.app.renderer.height);
   };
-
 
   private showLoadingView(): void {
     this.loadingView = new LoadingView();
@@ -83,6 +84,9 @@ export class Game {
 
     this.app.stage.addChild(this.gameView);
     this.gameView.showInitialState(this.model.getScreen(), this.model.getWinResult());
+
+    this.slotController = new SlotController(this.model, this.gameView);
+    this.slotController.init();
 
     this.resizeGameView();
     window.addEventListener('resize', this.resizeGameView);

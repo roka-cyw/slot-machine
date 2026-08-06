@@ -18,4 +18,10 @@ export class SpinButtonView extends Container {
 
     this.addChild(this.button);
   }
+
+  onClick(callback: () => void): void {
+    this.button.eventMode = 'static';
+    this.button.cursor = 'pointer';
+    this.button.on('pointertap', callback);
+  }
 }

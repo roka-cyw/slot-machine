@@ -21,6 +21,10 @@ export class GameView extends Container {
   }
 
   showInitialState(screen: SlotScreen, winResult: WinResult): void {
+    this.showSpinResult(screen, winResult);
+  }
+
+  showSpinResult(screen: SlotScreen, winResult: WinResult): void {
     this.reelsView.updateSlotScreen(screen);
     this.winsTextView.showWinResult(winResult);
   }
