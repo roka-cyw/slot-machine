@@ -38,7 +38,7 @@ describe('generateScreen', () => {
 // #region Calculate Wins
 describe('calculateWins', () => {
   // Check: payline 2, symbol hv2
-  it('no wins, payline mathces with 1st reel', () => {
+  it('no wins, payline matches with 1st reel', () => {
     const screen: SlotScreen = [
       ['hv2', 'lv3', 'lv3'],
       ['hv2', 'lv1', 'lv3'],

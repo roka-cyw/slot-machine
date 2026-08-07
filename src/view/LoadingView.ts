@@ -3,12 +3,11 @@ import { Container, Graphics, Text } from 'pixi.js';
 import {
   BACKGROUND_COLOR,
   LOADING_FONT_SIZE,
-  LOADING_TEXT_COLLOR,
+  LOADING_TEXT_COLOR,
   LOADING_TEXT_FONT,
   LOADING_TEXT_WEIGHT,
   MAX_TEXT_WIDTH_RATIO,
   PROGRESS_BAR_COMPLETE_DURATION,
-  TEXT_BOTTOM_OFFSET,
 } from './config/loadingScreenConfig';
 
 export class LoadingView extends Container {
@@ -27,7 +26,7 @@ export class LoadingView extends Container {
   private readonly loadingText = new Text({
     text: '0%',
     style: {
-      fill: LOADING_TEXT_COLLOR,
+      fill: LOADING_TEXT_COLOR,
       fontFamily: LOADING_TEXT_FONT,
       fontSize: LOADING_FONT_SIZE,
       fontWeight: LOADING_TEXT_WEIGHT,
@@ -54,12 +53,12 @@ export class LoadingView extends Container {
       this.loadingText.scale.set(maxtextWidth / this.loadingText.width);
     }
 
-    this.loadingText.position.set(width / 2, height - TEXT_BOTTOM_OFFSET);
+    this.loadingText.position.set(width / 2, height / 2);
   }
 
   waitForProgressBarComplete(): Promise<void> {
     return new Promise((resolve) => {
-        gsap.delayedCall(PROGRESS_BAR_COMPLETE_DURATION, resolve)
+      gsap.delayedCall(PROGRESS_BAR_COMPLETE_DURATION, resolve);
     });
   }
 

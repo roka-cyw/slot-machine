@@ -55,13 +55,13 @@ export class Game {
   }
 
   private async loadAssets(): Promise<void> {
-    this.loadingView?.setLoadingProgress(0)
+    this.loadingView?.setLoadingProgress(0);
 
     await Assets.load(ASSET_MANIFEST, (progress: number) => {
       this.loadingView?.setLoadingProgress(progress);
     });
 
-    this.loadingView?.setLoadingProgress(1)
+    this.loadingView?.setLoadingProgress(1);
     await this.loadingView?.waitForProgressBarComplete();
   }
 

@@ -66,7 +66,7 @@ The project uses an MVC-style structure:
 
 - The visible screen is generated from reel starts position. Each reel uses the predefined reelband and wraps around when the selected position is near to the end of the band
 - Paylines pays for 3, 4 and 5 of a kind
-- Wins are evaluated only on the 7 palines
+- Wins are evaluated only on the 7 paylines
 
 ## Tests
 

@@ -1,6 +1,6 @@
 import { Container, Text } from 'pixi.js';
 import type { WinResult } from '../model/types/slotTypes';
-import { WINS_TEXT_WIDTH, WINS_TEXT_HEIGHT, WINS_TEXT_COLLOR, WINS_TEXT_FONT, WINS_FONT_SIZE, WINS_TEXT_WEIGHT } from './config/winsTextViewConfig';
+import { WINS_TEXT_WIDTH, WINS_TEXT_HEIGHT, WINS_TEXT_COLOR, WINS_TEXT_FONT, WINS_FONT_SIZE, WINS_TEXT_WEIGHT } from './config/winsTextViewConfig';
 
 export class WinsTextView extends Container {
   readonly layoutWidth = WINS_TEXT_WIDTH;
@@ -9,7 +9,7 @@ export class WinsTextView extends Container {
   private readonly text = new Text({
     text: '',
     style: {
-      fill: WINS_TEXT_COLLOR,
+      fill: WINS_TEXT_COLOR,
       fontFamily: WINS_TEXT_FONT,
       fontSize: WINS_FONT_SIZE,
       fontWeight: WINS_TEXT_WEIGHT,
@@ -28,8 +28,8 @@ export class WinsTextView extends Container {
   showWinResult(winResult: WinResult): void {
     const lines = [`Total wins: ${winResult.totalWin}`];
 
-    for (const palineWin of winResult.winDetails) {
-      lines.push(`payline ${palineWin.paylineId}, ${palineWin.symbol} x${palineWin.oak}, ${palineWin.payout}`);
+    for (const paylineWin of winResult.winDetails) {
+      lines.push(`payline ${paylineWin.paylineId}, ${paylineWin.symbol} x${paylineWin.oak}, ${paylineWin.payout}`);
     }
 
     this.text.text = lines.join('\n');

@@ -13,7 +13,7 @@ describe('SlotModel', () => {
     expect(model.getWinResult()).toEqual(calculateWins(initialScreen));
   });
 
-  it('get spin result with random reel posiitons', () => {
+  it('get spin result with random reel positions', () => {
     const model = new SlotModel(() => 0.999999);
     const expectedPositions = REEL_BANDS.map((reel) => reel.length - 1);
     const expectedScreen = generateScreen(expectedPositions);

@@ -1,5 +1,5 @@
 export const WINS_FONT_SIZE = 30;
-export const WINS_TEXT_COLLOR = 0x0b0e14;
+export const WINS_TEXT_COLOR = 0x0b0e14;
 export const WINS_TEXT_FONT = 'Arial';
 export const WINS_TEXT_WEIGHT = '500';
 
