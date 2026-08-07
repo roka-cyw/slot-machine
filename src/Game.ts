@@ -5,7 +5,7 @@ import { SlotModel } from './model/SlotModel';
 import { GameView } from './view/GameView';
 import { SlotController } from './controller/SlotController';
 
-const BACKGROUND_COLOR = 0xff0000;
+const BACKGROUND_COLOR = 0xb59f84;
 const MIN_LOADING_DURATION = 0.5;
 
 export class Game {
