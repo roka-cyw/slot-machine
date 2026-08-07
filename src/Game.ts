@@ -6,7 +6,6 @@ import { GameView } from './view/GameView';
 import { SlotController } from './controller/SlotController';
 
 const BACKGROUND_COLOR = 0xb59f84;
-const MIN_LOADING_DURATION = 0.5;
 
 export class Game {
   private readonly app = new Application();
@@ -56,8 +55,14 @@ export class Game {
   }
 
   private async loadAssets(): Promise<void> {
-    await Assets.load(ASSET_MANIFEST);
-    await this.loadingView?.animateLoadingProgress(1, MIN_LOADING_DURATION);
+    this.loadingView?.setLoadingProgress(0)
+
+    await Assets.load(ASSET_MANIFEST, (progress: number) => {
+      this.loadingView?.setLoadingProgress(progress);
+    });
+
+    this.loadingView?.setLoadingProgress(1)
+    await this.loadingView?.waitForProgressBarComplete();
   }
 
   async start(): Promise<void> {

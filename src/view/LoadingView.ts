@@ -7,6 +7,7 @@ import {
   LOADING_TEXT_FONT,
   LOADING_TEXT_WEIGHT,
   MAX_TEXT_WIDTH_RATIO,
+  PROGRESS_BAR_COMPLETE_DURATION,
   TEXT_BOTTOM_OFFSET,
 } from './config/loadingScreenConfig';
 
@@ -56,20 +57,19 @@ export class LoadingView extends Container {
     this.loadingText.position.set(width / 2, height - TEXT_BOTTOM_OFFSET);
   }
 
-  animateLoadingProgress(progress: number, duration: number): Promise<void> {
+  waitForProgressBarComplete(): Promise<void> {
     return new Promise((resolve) => {
-      gsap.to(this, {
-        loadingProgress: progress,
-        duration,
-        ease: 'power1.out',
-        onUpdate: () => this.updateProgressText(),
-        onComplete: resolve,
-      });
+        gsap.delayedCall(PROGRESS_BAR_COMPLETE_DURATION, resolve)
     });
   }
 
   displayReadyToStart(): void {
     this.loadingText.text = 'PRESS ANYWHERE TO CONTINUE';
+  }
+
+  setLoadingProgress(progress: number): void {
+    this.loadingProgress = progress;
+    this.updateProgressText();
   }
 
   resize(width: number, height: number): void {
