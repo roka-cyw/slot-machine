@@ -13,6 +13,8 @@ import {
 export class LoadingView extends Container {
   private readonly background = new Graphics();
   private loadingProgress = 0;
+  private layoutWidth = 0;
+  private layoutHeight = 0;
 
   constructor() {
     super();
@@ -64,14 +66,19 @@ export class LoadingView extends Container {
 
   displayReadyToStart(): void {
     this.loadingText.text = 'PRESS ANYWHERE TO CONTINUE';
+    this.resizeLoadingText(this.layoutWidth, this.layoutHeight);
   }
 
   setLoadingProgress(progress: number): void {
     this.loadingProgress = progress;
     this.updateProgressText();
+    this.resizeLoadingText(this.layoutWidth, this.layoutHeight);
   }
 
   resize(width: number, height: number): void {
+    this.layoutWidth = width;
+    this.layoutHeight = height;
+
     this.resizeScene(width, height);
     this.resizeLoadingText(width, height);
   }

@@ -35,6 +35,7 @@ A TypeScript/ Pixi.js slot machine implementation using a simple MVC structure. 
 - Slot grid 5x3
 
 - Loading screen uses GSAP for loading animation
+- GSAP is used only for short delay of the completed loading state before click-to-continue text
 - Loading screen and win result area for paylines uses `Pixi.Text`
 - A click-to-continue step after loading completes
 

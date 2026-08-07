@@ -5,7 +5,7 @@ import { SlotModel } from './model/SlotModel';
 import { GameView } from './view/GameView';
 import { SlotController } from './controller/SlotController';
 
-const BACKGROUND_COLOR = 0xb59f84;
+const BACKGROUND_COLOR = 0xb8aa98;
 
 export class Game {
   private readonly app = new Application();
@@ -14,34 +14,23 @@ export class Game {
   private loadingView?: LoadingView;
   private gameView?: GameView;
 
-  private readonly resizeLoadingView = (): void => {
-    this.loadingView?.resize(this.app.renderer.width, this.app.renderer.height);
+  private readonly resize = (): void => {
+    this.app.resize();
+    const { width, height } = this.app.screen;
+
+    this.loadingView?.resize(width, height);
+    this.gameView?.resize(width, height);
   };
 
-  private readonly resizeGameView = (): void => {
-    this.gameView?.resize(this.app.renderer.width, this.app.renderer.height);
-  };
+  private async loadAssets(): Promise<void> {
+    this.loadingView?.setLoadingProgress(0);
 
-  private showLoadingView(): void {
-    this.loadingView = new LoadingView();
-    this.app.stage.addChild(this.loadingView);
+    await Assets.load(ASSET_MANIFEST, (progress: number) => {
+      this.loadingView?.setLoadingProgress(progress);
+    });
 
-    this.resizeLoadingView();
-    window.addEventListener('resize', this.resizeLoadingView);
-  }
-
-  private hideLoadingView(): void {
-    if (!this.loadingView) {
-      return;
-    }
-
-    window.removeEventListener('resize', this.resizeLoadingView);
-
-    this.app.stage.removeChild(this.loadingView);
-    this.loadingView.destroy();
-    this.loadingView = undefined;
-
-    this.showGameView();
+    this.loadingView?.setLoadingProgress(1);
+    await this.loadingView?.waitForProgressBarComplete();
   }
 
   private waitForUsersClick(): void {
@@ -54,15 +43,35 @@ export class Game {
     });
   }
 
-  private async loadAssets(): Promise<void> {
-    this.loadingView?.setLoadingProgress(0);
+  private hideLoadingView(): void {
+    if (!this.loadingView) {
+      return;
+    }
 
-    await Assets.load(ASSET_MANIFEST, (progress: number) => {
-      this.loadingView?.setLoadingProgress(progress);
-    });
+    this.app.stage.removeChild(this.loadingView);
+    this.loadingView.destroy();
+    this.loadingView = undefined;
 
-    this.loadingView?.setLoadingProgress(1);
-    await this.loadingView?.waitForProgressBarComplete();
+    this.showGameView();
+  }
+
+  private showLoadingView(): void {
+    this.loadingView = new LoadingView();
+    this.app.stage.addChild(this.loadingView);
+
+    this.resize();
+  }
+
+  private showGameView(): void {
+    this.gameView = new GameView();
+
+    this.app.stage.addChild(this.gameView);
+    this.gameView.showInitialState(this.model.getScreen(), this.model.getWinResult());
+
+    this.slotController = new SlotController(this.model, this.gameView);
+    this.slotController.init();
+
+    this.resize();
   }
 
   async start(): Promise<void> {
@@ -78,22 +87,11 @@ export class Game {
     Object.assign(globalThis, { __PIXI_APP__: this.app });
 
     this.showLoadingView();
+    window.addEventListener('resize', this.resize);
+    window.addEventListener('orientationchange', this.resize);
     await this.loadAssets();
 
     this.loadingView?.displayReadyToStart();
     this.waitForUsersClick();
-  }
-
-  private showGameView(): void {
-    this.gameView = new GameView();
-
-    this.app.stage.addChild(this.gameView);
-    this.gameView.showInitialState(this.model.getScreen(), this.model.getWinResult());
-
-    this.slotController = new SlotController(this.model, this.gameView);
-    this.slotController.init();
-
-    this.resizeGameView();
-    window.addEventListener('resize', this.resizeGameView);
   }
 }
